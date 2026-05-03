@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>K-SDGs 자료집 가이드</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --card-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+            --card-shadow-hover: 0 20px 60px rgba(0, 0, 0, 0.12);
+        }
+
+        body {
+            background-color: var(--c-cream);
+            color: var(--c-ink);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .home-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .home-hero {
+            text-align: center;
+            margin-bottom: 64px;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .home-hero h1 {
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 700;
+            color: var(--c-navy);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -0.04em;
+        }
+
+        .home-hero p {
+            font-size: 18px;
+            color: var(--c-ink-soft);
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            font-family: var(--font-serif);
+        }
+
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 32px;
+            width: 100%;
+            max-width: 1000px;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .portal-card {
+            background: #fff;
+            border: 1px solid var(--c-line);
+            border-radius: 24px;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .portal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--card-shadow-hover);
+            border-color: var(--c-orange);
+        }
+
+        .portal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--c-navy);
+            transition: height 0.4s ease;
+        }
+
+        .portal-card.sample::before {
+            background: var(--c-orange);
+        }
+
+        .portal-card:hover::before {
+            height: 10px;
+        }
+
+        .portal-card .card-eyebrow {
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            color: var(--c-ink-faint);
+            margin-bottom: 16px;
+            text-transform: uppercase;
+        }
+
+        .portal-card h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--c-navy);
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .portal-card.sample h2 {
+            color: var(--c-ink);
+        }
+
+        .portal-card p {
+            font-size: 15px;
+            color: var(--c-ink-soft);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            font-family: var(--font-serif);
+        }
+
+        .portal-card .card-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--c-navy);
+            margin-top: auto;
+        }
+
+        .portal-card.sample .card-link {
+            color: var(--c-orange);
+        }
+
+        .portal-card .card-link svg {
+            width: 20px;
+            height: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .portal-card:hover .card-link svg {
+            transform: translateX(6px);
+        }
+
+        .card-bg-icon {
+            position: absolute;
+            right: -20px;
+            bottom: -20px;
+            opacity: 0.05;
+            transform: rotate(-15deg);
+            transition: all 0.4s ease;
+        }
+
+        .portal-card:hover .card-bg-icon {
+            opacity: 0.1;
+            transform: rotate(0deg) scale(1.1);
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .portal-grid {
+                grid-template-columns: 1fr;
+            }
+            .home-hero h1 {
+                font-size: 40px;
+            }
+            .portal-card {
+                padding: 32px;
+            }
+        }
+    </style>
+</head>
+<body class="page-home">
+    <nav class="nav-light">
+        <div class="nav-logo">
+            <svg class="nav-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" stroke="#0C447C"/>
+                <path d="M6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" stroke="#0C447C"/>
+            </svg>
+            <span class="brand">K-SDGs ARCHIVE</span>
+        </div>
+    </nav>
+
+    <main class="home-main">
+        <div class="home-hero">
+            <p class="hero-eyebrow">DESIGN SYSTEM & SAMPLES</p>
+            <h1>지속가능한 미래를 위한<br><span class="gold">K-SDGs</span> 자료집 가이드</h1>
+            <p class="lead">중학교 4교과 성취기준 연계 수업 설계 자료집의<br>상세 설계도와 실제 구현 샘플을 확인하실 수 있습니다.</p>
+        </div>
+
+        <div class="portal-grid">
+            <!-- 자료집 설계도 카드 -->
+            <a href="자료집_레이아웃_설계도.html" class="portal-card design">
+                <span class="card-eyebrow">Layout & Design</span>
+                <h2>자료집 설계도</h2>
+                <p>자료집의 본질 흐름부터 6층 구조, 4교과 색상 시스템 및 세부 anatomy까지 모든 설계 원칙을 상세히 수록하였습니다.</p>
+                <div class="card-link">
+                    설계 가이드 보기
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="card-bg-icon">
+                    <svg width="160" height="160" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19,3H5C3.89,3 3,3.89 3,5V19C3,20.11 3.89,21 5,21H19C20.11,21 21,20.11 21,19V5C21,3.89 20.11,3 19,3M19,19H5V5H19V19M7,10H9V17H7V10M11,7H13V17H11V7M15,13H17V17H15V13Z"/>
+                    </svg>
+                </div>
+            </a>
+
+            <!-- 자료집 샘플 카드 -->
+            <a href="자료집_샘플.html" class="portal-card sample">
+                <span class="card-eyebrow">Integrated Sample</span>
+                <h2>자료집 샘플</h2>
+                <p>설계 원칙이 적용된 실제 자료집 통합본 샘플입니다. 앞표지부터 사용설명서, 본문 레이아웃까지 전체 구성을 확인하세요.</p>
+                <div class="card-link">
+                    통합 샘플 보기
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7"/>
+                    </svg>
+                </div>
+                <div class="card-bg-icon">
+                    <svg width="160" height="160" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M16,11V18.1L13.9,16L11.1,18.8L8.3,16L11.1,13.2L8.9,11H16Z"/>
+                    </svg>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer-light">
+        <div class="left">© 2026 K-SDGs Research Project</div>
+        <div class="right">문헌정보교육전공</div>
+    </footer>
+</body>
+</html>
